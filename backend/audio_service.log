@@ -250,3 +250,27 @@ AttributeError: 'ConnectionManager' object has no attribute 'convert_audio_to_wa
 2025-11-18 15:50:08,970 - websockets.server - INFO - server closing
 2025-11-18 15:50:08,971 - websockets.server - INFO - server closed
 2025-11-18 15:50:08,971 - __main__ - INFO - 服务器已停止
+2025-11-18 16:41:55,329 - websockets.server - INFO - server listening on 0.0.0.0:8000
+2025-11-18 16:41:55,329 - __main__ - INFO - WebSocket服务器已启动，监听端口 8000
+2025-11-18 16:41:55,330 - __main__ - INFO - HTTP健康检查服务器已启动，监听端口 8001
+2025-11-18 16:41:55,330 - __main__ - INFO - 音频文件保存目录: F:\CODE\test_front_backend\backend\audio_files
+2025-11-18 16:41:55,330 - __main__ - INFO - 服务器正在运行...
+2025-11-18 16:42:22,444 - websockets.server - INFO - connection open
+2025-11-18 16:42:22,444 - __main__ - INFO - 客户端连接请求: 1763455342128_wzlnpituj, 路径: /ws/audio/1763455342128_wzlnpituj
+2025-11-18 16:42:22,445 - __main__ - INFO - 客户端 1763455342128_wzlnpituj 已连接，音频文件将保存至: audio_files\audio_20251118_164222_fbb11948.raw
+2025-11-18 16:42:24,895 - __main__ - INFO - 客户端 1763455342128_wzlnpituj 断开连接
+2025-11-18 16:42:24,896 - __main__ - INFO - 音频文件已转换为 WAV 格式: audio_files\audio_20251118_164222_fbb11948.wav (大小: 38956 字节)
+2025-11-18 16:42:24,897 - __main__ - INFO - 音频文件已转换为WAV格式: ('audio_files\\audio_20251118_164222_fbb11948.wav', 38956)
+2025-11-18 16:42:24,897 - __main__ - INFO - 客户端 1763455342128_wzlnpituj 会话结束
+2025-11-18 16:42:24,897 - websockets.server - INFO - connection closed
+2025-11-18 16:42:43,709 - websockets.server - INFO - connection open
+2025-11-18 16:42:43,709 - __main__ - INFO - 客户端连接请求: 1763455363391_ykdzhx15k, 路径: /ws/audio/1763455363391_ykdzhx15k
+2025-11-18 16:42:43,710 - __main__ - INFO - 客户端 1763455363391_ykdzhx15k 已连接，音频文件将保存至: audio_files\audio_20251118_164243_82defe71.raw
+2025-11-18 16:42:45,178 - __main__ - INFO - 客户端 1763455363391_ykdzhx15k 断开连接
+2025-11-18 16:42:45,181 - __main__ - INFO - 音频文件已转换为 WAV 格式: audio_files\audio_20251118_164243_82defe71.wav (大小: 14380 字节)
+2025-11-18 16:42:45,182 - __main__ - INFO - 音频文件已转换为WAV格式: ('audio_files\\audio_20251118_164243_82defe71.wav', 14380)
+2025-11-18 16:42:45,182 - __main__ - INFO - 客户端 1763455363391_ykdzhx15k 会话结束
+2025-11-18 16:42:45,183 - websockets.server - INFO - connection closed
+2025-11-18 16:48:13,253 - websockets.server - INFO - server closing
+2025-11-18 16:48:13,254 - websockets.server - INFO - server closed
+2025-11-18 16:48:13,255 - __main__ - INFO - 服务器已停止

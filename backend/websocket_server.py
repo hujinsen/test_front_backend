@@ -6,6 +6,7 @@ import uuid
 import logging
 from datetime import datetime
 import sys
+import time
 
 # 配置日志
 logging.basicConfig(
@@ -119,6 +120,60 @@ class ConnectionManager:
             except Exception as e:
                 logger.error(f"保存音频文件失败: {str(e)}")
                 return None,0
+    
+    def get_active_connections_count(self):
+        """
+        获取当前活跃连接数
+        """
+        return len(self.active_connections)
+    
+    def get_storage_statistics(self):
+        """
+        获取存储统计信息
+        """
+        total_size = 0
+        file_count = 0
+        
+        if os.path.exists(AUDIO_DIR):
+            for filename in os.listdir(AUDIO_DIR):
+                file_path = os.path.join(AUDIO_DIR, filename)
+                if os.path.isfile(file_path):
+                    try:
+                        total_size += os.path.getsize(file_path)
+                        file_count += 1
+                    except Exception as e:
+                        logger.error(f"获取文件大小失败 {filename}: {str(e)}")
+        
+        return {
+            "total_storage_used": total_size,
+            "file_count": file_count,
+            "storage_directory": os.path.abspath(AUDIO_DIR)
+        }
+    
+    def clean_old_files(self, max_age_hours=24):
+        """
+        清理指定时间之前的旧文件
+        """
+        if not os.path.exists(AUDIO_DIR):
+            return 0
+        
+        now = time.time()
+        max_age_seconds = max_age_hours * 3600
+        deleted_count = 0
+        
+        for filename in os.listdir(AUDIO_DIR):
+            file_path = os.path.join(AUDIO_DIR, filename)
+            if os.path.isfile(file_path):
+                try:
+                    file_age = now - os.path.getmtime(file_path)
+                    if file_age > max_age_seconds:
+                        os.remove(file_path)
+                        deleted_count += 1
+                        logger.info(f"已删除旧文件: {filename}")
+                except Exception as e:
+                    logger.error(f"删除文件失败 {filename}: {str(e)}")
+        
+        return deleted_count
 
 
 # 创建连接管理器实例
@@ -186,16 +241,124 @@ async def handle_connection(websocket, path):
                         message = json.loads(data)
                         logger.info(f"收到文本消息: {message}")
                         
-                        # 可以在这里添加特定的命令处理逻辑
+                        # 命令处理逻辑
                         if message.get("type") == "control":
                             command = message.get("command")
+                            
                             if command == "ping":
                                 await websocket.send(json.dumps({
                                     "status": "pong",
                                     "timestamp": datetime.now().isoformat()
                                 }))
+                            
+                            elif command == "get_status":
+                                # 获取服务器状态
+                                stats = manager.get_storage_statistics()
+                                await websocket.send(json.dumps({
+                                    "status": "success",
+                                    "type": "server_status",
+                                    "data": {
+                                        "timestamp": datetime.now().isoformat(),
+                                        "active_connections": manager.get_active_connections_count(),
+                                        "total_storage_used": stats["total_storage_used"],
+                                        "audio_files_count": stats["file_count"],
+                                        "storage_directory": stats["storage_directory"]
+                                    }
+                                }))
+                            
+                            elif command == "list_files":
+                                # 获取音频文件列表
+                                files = []
+                                if os.path.exists(AUDIO_DIR):
+                                    for filename in os.listdir(AUDIO_DIR):
+                                        file_path = os.path.join(AUDIO_DIR, filename)
+                                        if os.path.isfile(file_path):
+                                            try:
+                                                file_stats = os.stat(file_path)
+                                                files.append({
+                                                    "filename": filename,
+                                                    "size": file_stats.st_size,
+                                                    "modified_at": datetime.fromtimestamp(file_stats.st_mtime).isoformat()
+                                                })
+                                            except Exception as e:
+                                                logger.error(f"获取文件信息失败 {filename}: {str(e)}")
+                                
+                                files.sort(key=lambda x: x['modified_at'], reverse=True)
+                                await websocket.send(json.dumps({
+                                    "status": "success",
+                                    "type": "file_list",
+                                    "data": {
+                                        "files": files,
+                                        "total": len(files)
+                                    }
+                                }))
+                            
+                            elif command == "clean_files":
+                                # 清理旧文件
+                                max_age = message.get("params", {}).get("max_age_hours", 24)
+                                try:
+                                    deleted_count = manager.clean_old_files(max_age)
+                                    await websocket.send(json.dumps({
+                                        "status": "success",
+                                        "type": "clean_result",
+                                        "data": {
+                                            "deleted_count": deleted_count,
+                                            "max_age_hours": max_age
+                                        }
+                                    }))
+                                except Exception as e:
+                                    logger.error(f"清理文件失败: {str(e)}")
+                                    await websocket.send(json.dumps({
+                                        "status": "error",
+                                        "message": f"清理文件失败: {str(e)}"
+                                    }))
+                            
+                            elif command == "get_connections":
+                                # 获取连接信息
+                                connections_info = []
+                                for conn_id, conn in manager.active_connections.items():
+                                    connections_info.append({
+                                        "client_id": conn_id,
+                                        "audio_buffer_size": len(manager.audio_buffers.get(conn_id, bytearray()))
+                                    })
+                                
+                                await websocket.send(json.dumps({
+                                    "status": "success",
+                                    "type": "connections_list",
+                                    "data": {
+                                        "connections": connections_info,
+                                        "total": len(connections_info)
+                                    }
+                                }))
+                            
+                            else:
+                                # 未知命令
+                                await websocket.send(json.dumps({
+                                    "status": "error",
+                                    "message": f"未知命令: {command}"
+                                }))
+                    
+                        # 其他类型消息处理
+                        elif message.get("type") == "config":
+                            # 配置更新
+                            await websocket.send(json.dumps({
+                                "status": "success",
+                                "message": "配置已接收",
+                                "timestamp": datetime.now().isoformat()
+                            }))
+                    
                     except json.JSONDecodeError:
                         logger.error(f"无法解析文本消息: {data}")
+                        await websocket.send(json.dumps({
+                            "status": "error",
+                            "message": "无效的JSON格式"
+                        }))
+                    except Exception as e:
+                        logger.error(f"处理文本消息时出错: {str(e)}")
+                        await websocket.send(json.dumps({
+                            "status": "error",
+                            "message": f"处理命令失败: {str(e)}"
+                        }))
                 
             except websockets.ConnectionClosed:
                 logger.info(f"客户端 {client_id} 断开连接")
@@ -243,6 +406,91 @@ async def http_server_handler(reader, writer):
             writer.write(b'\r\n')
             writer.write(response)
             await writer.drain()
+        
+        # 状态信息端点
+        elif path == '/status':
+            try:
+                # 计算总存储使用量
+                total_storage = 0
+                file_count = 0
+                if os.path.exists(AUDIO_DIR):
+                    for filename in os.listdir(AUDIO_DIR):
+                        file_path = os.path.join(AUDIO_DIR, filename)
+                        if os.path.isfile(file_path):
+                            total_storage += os.path.getsize(file_path)
+                            file_count += 1
+                
+                response = json.dumps({
+                    "status": "ok",
+                    "timestamp": datetime.now().isoformat(),
+                    "active_connections": len(manager.active_connections),
+                    "audio_files_count": file_count,
+                    "total_storage_used": total_storage,
+                    "storage_directory": os.path.abspath(AUDIO_DIR),
+                    "server_version": "1.0.0"
+                }).encode('utf-8')
+                
+                writer.write(b'HTTP/1.1 200 OK\r\n')
+                writer.write(b'Content-Type: application/json\r\n')
+                writer.write(b'Access-Control-Allow-Origin: *\r\n')
+                writer.write(f'Content-Length: {len(response)}\r\n'.encode('utf-8'))
+                writer.write(b'\r\n')
+                writer.write(response)
+                await writer.drain()
+            except Exception as e:
+                logger.error(f"处理/status请求时出错: {str(e)}")
+                response = json.dumps({"status": "error", "message": "获取状态信息失败"}).encode('utf-8')
+                writer.write(b'HTTP/1.1 500 Internal Server Error\r\n')
+                writer.write(b'Content-Type: application/json\r\n')
+                writer.write(b'Access-Control-Allow-Origin: *\r\n')
+                writer.write(f'Content-Length: {len(response)}\r\n'.encode('utf-8'))
+                writer.write(b'\r\n')
+                writer.write(response)
+                await writer.drain()
+        
+        # 音频文件列表端点
+        elif path == '/audio-files':
+            try:
+                # 获取目录中的所有音频文件
+                files = []
+                if os.path.exists(AUDIO_DIR):
+                    for filename in os.listdir(AUDIO_DIR):
+                        file_path = os.path.join(AUDIO_DIR, filename)
+                        if os.path.isfile(file_path):
+                            file_stats = os.stat(file_path)
+                            files.append({
+                                "filename": filename,
+                                "size": file_stats.st_size,
+                                "created_at": datetime.fromtimestamp(file_stats.st_ctime).isoformat(),
+                                "modified_at": datetime.fromtimestamp(file_stats.st_mtime).isoformat()
+                            })
+                
+                # 按修改时间降序排序
+                files.sort(key=lambda x: x['modified_at'], reverse=True)
+                
+                response = json.dumps({
+                    "status": "ok",
+                    "files": files,
+                    "total": len(files)
+                }).encode('utf-8')
+                
+                writer.write(b'HTTP/1.1 200 OK\r\n')
+                writer.write(b'Content-Type: application/json\r\n')
+                writer.write(b'Access-Control-Allow-Origin: *\r\n')
+                writer.write(f'Content-Length: {len(response)}\r\n'.encode('utf-8'))
+                writer.write(b'\r\n')
+                writer.write(response)
+                await writer.drain()
+            except Exception as e:
+                logger.error(f"处理/audio-files请求时出错: {str(e)}")
+                response = json.dumps({"status": "error", "message": "获取文件列表失败"}).encode('utf-8')
+                writer.write(b'HTTP/1.1 500 Internal Server Error\r\n')
+                writer.write(b'Content-Type: application/json\r\n')
+                writer.write(b'Access-Control-Allow-Origin: *\r\n')
+                writer.write(f'Content-Length: {len(response)}\r\n'.encode('utf-8'))
+                writer.write(b'\r\n')
+                writer.write(response)
+                await writer.drain()
         
         # 其他路径返回404
         else:

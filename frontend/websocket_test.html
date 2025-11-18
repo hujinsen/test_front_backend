@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSocket测试工具</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        textarea {
+            height: 200px;
+            font-family: monospace;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        button {
+            padding: 8px 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        #status {
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .connected {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .disconnected {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .log-container {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px;
+            font-family: monospace;
+            background-color: #f8f9fa;
+        }
+        .log-entry {
+            margin-bottom: 5px;
+            padding: 5px;
+            border-bottom: 1px solid #eee;
+        }
+        .log-error {
+            color: #dc3545;
+        }
+        .log-message {
+            color: #28a745;
+        }
+        .command-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        .command-buttons button {
+            background-color: #007bff;
+            font-size: 12px;
+            padding: 6px 12px;
+        }
+        .command-buttons button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>WebSocket测试工具</h1>
+        
+        <div id="status" class="disconnected">未连接</div>
+        
+        <div class="input-group">
+            <label for="ws-url">WebSocket URL:</label>
+            <input type="text" id="ws-url" value="ws://localhost:8000/ws/audio/test-client" placeholder="输入WebSocket URL">
+        </div>
+        
+        <div class="button-group">
+            <button id="connect-btn">连接</button>
+            <button id="disconnect-btn" disabled>断开连接</button>
+        </div>
+        
+        <h3>命令测试</h3>
+        <div class="command-buttons">
+            <button id="ping-btn">Ping</button>
+            <button id="get-status-btn">获取状态</button>
+            <button id="list-files-btn">获取文件列表</button>
+            <button id="clean-files-btn">清理旧文件</button>
+            <button id="get-connections-btn">获取连接信息</button>
+        </div>
+        
+        <div class="input-group">
+            <label for="message">自定义消息:</label>
+            <textarea id="message" placeholder="输入自定义JSON消息">
+{
+  "type": "control",
+  "command": "ping"
+}</textarea>
+        </div>
+        
+        <div class="button-group">
+            <button id="send-btn" disabled>发送消息</button>
+            <button id="clear-log-btn">清空日志</button>
+        </div>
+        
+        <h3>连接日志</h3>
+        <div id="log" class="log-container"></div>
+    </div>
+    
+    <script>
+        // 获取DOM元素
+        const wsUrlInput = document.getElementById('ws-url');
+        const connectBtn = document.getElementById('connect-btn');
+        const disconnectBtn = document.getElementById('disconnect-btn');
+        const statusDiv = document.getElementById('status');
+        const messageInput = document.getElementById('message');
+        const sendBtn = document.getElementById('send-btn');
+        const logDiv = document.getElementById('log');
+        const clearLogBtn = document.getElementById('clear-log-btn');
+        const pingBtn = document.getElementById('ping-btn');
+        const getStatusBtn = document.getElementById('get-status-btn');
+        const listFilesBtn = document.getElementById('list-files-btn');
+        const cleanFilesBtn = document.getElementById('clean-files-btn');
+        const getConnectionsBtn = document.getElementById('get-connections-btn');
+        
+        let ws = null;
+        
+        // 添加日志
+        function addLog(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('div');
+            logEntry.className = 'log-entry';
+            
+            if (type === 'error') {
+                logEntry.className += ' log-error';
+            } else if (type === 'message') {
+                logEntry.className += ' log-message';
+            }
+            
+            logEntry.innerHTML = `<strong>[${timestamp}]</strong> ${message}`;
+            logDiv.appendChild(logEntry);
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+        
+        // 连接WebSocket
+        function connect() {
+            const url = wsUrlInput.value;
+            
+            try {
+                ws = new WebSocket(url);
+                
+                ws.onopen = () => {
+                    addLog('WebSocket连接已建立', 'message');
+                    statusDiv.textContent = '已连接';
+                    statusDiv.className = 'connected';
+                    connectBtn.disabled = true;
+                    disconnectBtn.disabled = false;
+                    sendBtn.disabled = false;
+                };
+                
+                ws.onmessage = (event) => {
+                    let message = event.data;
+                    try {
+                        // 尝试格式化JSON响应
+                        const parsed = JSON.parse(message);
+                        message = JSON.stringify(parsed, null, 2);
+                    } catch (e) {
+                        // 不是JSON格式，保持原样
+                    }
+                    addLog(`接收: ${message}`, 'message');
+                };
+                
+                ws.onclose = () => {
+                    addLog('WebSocket连接已关闭');
+                    statusDiv.textContent = '未连接';
+                    statusDiv.className = 'disconnected';
+                    connectBtn.disabled = false;
+                    disconnectBtn.disabled = true;
+                    sendBtn.disabled = true;
+                    ws = null;
+                };
+                
+                ws.onerror = (error) => {
+                    addLog(`WebSocket错误: ${error}`, 'error');
+                };
+            } catch (e) {
+                addLog(`连接错误: ${e}`, 'error');
+            }
+        }
+        
+        // 断开连接
+        function disconnect() {
+            if (ws) {
+                ws.close();
+            }
+        }
+        
+        // 发送消息
+        function sendMessage() {
+            if (!ws || ws.readyState !== WebSocket.OPEN) {
+                addLog('WebSocket未连接', 'error');
+                return;
+            }
+            
+            const message = messageInput.value.trim();
+            try {
+                // 验证JSON格式
+                JSON.parse(message);
+                ws.send(message);
+                addLog(`发送: ${message}`);
+            } catch (e) {
+                addLog(`JSON格式错误: ${e}`, 'error');
+            }
+        }
+        
+        // 清空日志
+        function clearLog() {
+            logDiv.innerHTML = '';
+        }
+        
+        // 发送预设命令
+        function sendCommand(command, params = {}) {
+            const message = {
+                type: 'control',
+                command: command
+            };
+            
+            if (Object.keys(params).length > 0) {
+                message.params = params;
+            }
+            
+            messageInput.value = JSON.stringify(message, null, 2);
+            sendMessage();
+        }
+        
+        // 添加事件监听
+        connectBtn.addEventListener('click', connect);
+        disconnectBtn.addEventListener('click', disconnect);
+        sendBtn.addEventListener('click', sendMessage);
+        clearLogBtn.addEventListener('click', clearLog);
+        pingBtn.addEventListener('click', () => sendCommand('ping'));
+        getStatusBtn.addEventListener('click', () => sendCommand('get_status'));
+        listFilesBtn.addEventListener('click', () => sendCommand('list_files'));
+        cleanFilesBtn.addEventListener('click', () => {
+            const maxAge = prompt('请输入最大保留时间（小时）:', '24');
+            if (maxAge) {
+                sendCommand('clean_files', { max_age_hours: parseFloat(maxAge) });
+            }
+        });
+        getConnectionsBtn.addEventListener('click', () => sendCommand('get_connections'));
+        
+        // 页面加载时添加提示
+        addLog('WebSocket测试工具已加载，请输入URL并点击连接按钮');
+    </script>
+</body>
+</html>
