@@ -1,0 +1,252 @@
+2025-11-18 15:03:42,220 - websockets.server - INFO - server listening on 0.0.0.0:8000
+2025-11-18 15:03:42,221 - __main__ - INFO - WebSocket服务器已启动，监听端口 8000
+2025-11-18 15:03:42,222 - __main__ - INFO - HTTP健康检查服务器已启动，监听端口 8001
+2025-11-18 15:03:42,222 - __main__ - INFO - 音频文件保存目录: F:\CODE\test_front_backend\backend\audio_files
+2025-11-18 15:03:42,222 - __main__ - INFO - 服务器正在运行...
+2025-11-18 15:04:43,217 - websockets.server - INFO - connection open
+2025-11-18 15:04:43,217 - __main__ - INFO - 客户端连接请求: 1763449482901_59re3sexl, 路径: /ws/audio/1763449482901_59re3sexl
+2025-11-18 15:04:43,218 - __main__ - INFO - 客户端 1763449482901_59re3sexl 已连接，音频文件将保存至: audio_files\audio_20251118_150443_bc073144.raw
+2025-11-18 15:05:05,821 - __main__ - INFO - 客户端 1763449482901_59re3sexl 断开连接
+2025-11-18 15:05:05,828 - __main__ - INFO - 音频文件已保存: audio_files\audio_20251118_150443_bc073144.raw, 大小: 518144 字节 (506.00 KB)
+2025-11-18 15:05:05,828 - __main__ - INFO - 客户端 1763449482901_59re3sexl 会话结束
+2025-11-18 15:05:05,829 - websockets.server - INFO - connection closed
+2025-11-18 15:06:15,014 - websockets.server - INFO - connection open
+2025-11-18 15:06:15,014 - __main__ - INFO - 客户端连接请求: 1763449574696_p4hjczf2a, 路径: /ws/audio/1763449574696_p4hjczf2a
+2025-11-18 15:06:15,014 - __main__ - INFO - 客户端 1763449574696_p4hjczf2a 已连接，音频文件将保存至: audio_files\audio_20251118_150615_efdcab13.raw
+2025-11-18 15:06:30,974 - __main__ - INFO - 客户端 1763449574696_p4hjczf2a 断开连接
+2025-11-18 15:06:30,981 - __main__ - INFO - 音频文件已保存: audio_files\audio_20251118_150615_efdcab13.raw, 大小: 448512 字节 (438.00 KB)
+2025-11-18 15:06:30,982 - __main__ - INFO - 客户端 1763449574696_p4hjczf2a 会话结束
+2025-11-18 15:06:30,982 - websockets.server - INFO - connection closed
+2025-11-18 15:07:56,604 - websockets.server - INFO - connection open
+2025-11-18 15:07:56,605 - __main__ - INFO - 客户端连接请求: 1763449676290_ar85si9ix, 路径: /ws/audio/1763449676290_ar85si9ix
+2025-11-18 15:07:56,605 - __main__ - INFO - 客户端 1763449676290_ar85si9ix 已连接，音频文件将保存至: audio_files\audio_20251118_150756_bc1eb26c.raw
+2025-11-18 15:08:13,752 - __main__ - INFO - 客户端 1763449676290_ar85si9ix 断开连接
+2025-11-18 15:08:13,754 - __main__ - INFO - 音频文件已保存: audio_files\audio_20251118_150756_bc1eb26c.raw, 大小: 503808 字节 (492.00 KB)
+2025-11-18 15:08:13,755 - __main__ - INFO - 客户端 1763449676290_ar85si9ix 会话结束
+2025-11-18 15:08:13,756 - websockets.server - INFO - connection closed
+2025-11-18 15:13:50,583 - websockets.server - INFO - server closing
+2025-11-18 15:13:50,583 - websockets.server - INFO - server closed
+2025-11-18 15:13:50,584 - __main__ - INFO - 服务器已停止
+2025-11-18 15:13:53,484 - websockets.server - INFO - server listening on 0.0.0.0:8000
+2025-11-18 15:13:53,485 - __main__ - INFO - WebSocket服务器已启动，监听端口 8000
+2025-11-18 15:13:53,485 - __main__ - INFO - HTTP健康检查服务器已启动，监听端口 8001
+2025-11-18 15:13:53,485 - __main__ - INFO - 音频文件保存目录: F:\CODE\test_front_backend\backend\audio_files
+2025-11-18 15:13:53,485 - __main__ - INFO - 服务器正在运行...
+2025-11-18 15:14:06,053 - websockets.server - INFO - connection open
+2025-11-18 15:14:06,054 - __main__ - INFO - 客户端连接请求: 1763450045743_xvv3w8r4v, 路径: /ws/audio/1763450045743_xvv3w8r4v
+2025-11-18 15:14:06,054 - __main__ - INFO - 客户端 1763450045743_xvv3w8r4v 已连接，音频文件将保存至: audio_files\audio_20251118_151406_11a7ba47.raw
+2025-11-18 15:14:23,423 - __main__ - INFO - 客户端 1763450045743_xvv3w8r4v 断开连接
+2025-11-18 15:14:23,428 - __main__ - INFO - 音频文件已保存: audio_files\audio_20251118_151406_11a7ba47.raw, 大小: 417792 字节 (408.00 KB)
+2025-11-18 15:14:23,428 - websockets.server - ERROR - connection handler failed
+Traceback (most recent call last):
+  File "C:\Users\fqcd\AppData\Roaming\Python\Python313\site-packages\websockets\legacy\server.py", line 236, in handler
+    await self.ws_handler(self)
+  File "C:\Users\fqcd\AppData\Roaming\Python\Python313\site-packages\websockets\legacy\server.py", line 1175, in _ws_handler
+    return await cast(
+           ^^^^^^^^^^^
+    ...<2 lines>...
+    )(websocket, websocket.path)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\CODE\test_front_backend\backend\websocket_server.py", line 175, in handle_connection
+    wav_file_path = convert_to_wav(file_path)
+                    ^^^^^^^^^^^^^^
+NameError: name 'convert_to_wav' is not defined
+2025-11-18 15:14:23,435 - websockets.server - INFO - connection closed
+2025-11-18 15:18:10,752 - websockets.server - INFO - server closing
+2025-11-18 15:18:10,752 - websockets.server - INFO - server closed
+2025-11-18 15:18:10,753 - __main__ - INFO - 服务器已停止
+2025-11-18 15:18:12,096 - websockets.server - INFO - server listening on 0.0.0.0:8000
+2025-11-18 15:18:12,097 - __main__ - INFO - WebSocket服务器已启动，监听端口 8000
+2025-11-18 15:18:12,097 - __main__ - INFO - HTTP健康检查服务器已启动，监听端口 8001
+2025-11-18 15:18:12,097 - __main__ - INFO - 音频文件保存目录: F:\CODE\test_front_backend\backend\audio_files
+2025-11-18 15:18:12,097 - __main__ - INFO - 服务器正在运行...
+2025-11-18 15:18:23,918 - websockets.server - INFO - connection open
+2025-11-18 15:18:23,919 - __main__ - INFO - 客户端连接请求: 1763450303604_wkit2r8px, 路径: /ws/audio/1763450303604_wkit2r8px
+2025-11-18 15:18:23,919 - __main__ - INFO - 客户端 1763450303604_wkit2r8px 已连接，音频文件将保存至: audio_files\audio_20251118_151823_a92884e2.raw
+2025-11-18 15:18:32,820 - __main__ - INFO - 客户端 1763450303604_wkit2r8px 断开连接
+2025-11-18 15:18:32,822 - __main__ - INFO - 音频文件已保存: audio_files\audio_20251118_151823_a92884e2.raw, 大小: 167936 字节 (164.00 KB)
+2025-11-18 15:18:32,823 - websockets.server - ERROR - connection handler failed
+Traceback (most recent call last):
+  File "F:\CODE\test_front_backend\backend\websocket_server.py", line 75, in convert_audio_to_wav
+    subprocess.run([
+    ^^^^^^^^^^
+NameError: name 'subprocess' is not defined. Did you forget to import 'subprocess'?
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\fqcd\AppData\Roaming\Python\Python313\site-packages\websockets\legacy\server.py", line 236, in handler
+    await self.ws_handler(self)
+  File "C:\Users\fqcd\AppData\Roaming\Python\Python313\site-packages\websockets\legacy\server.py", line 1175, in _ws_handler
+    return await cast(
+           ^^^^^^^^^^^
+    ...<2 lines>...
+    )(websocket, websocket.path)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\CODE\test_front_backend\backend\websocket_server.py", line 175, in handle_connection
+    wav_file_path = manager.convert_audio_to_wav(file_path)
+  File "F:\CODE\test_front_backend\backend\websocket_server.py", line 81, in convert_audio_to_wav
+    except subprocess.CalledProcessError as e:
+           ^^^^^^^^^^
+NameError: name 'subprocess' is not defined. Did you forget to import 'subprocess'?
+2025-11-18 15:18:32,827 - websockets.server - INFO - connection closed
+2025-11-18 15:22:32,327 - websockets.server - INFO - server closing
+2025-11-18 15:22:32,327 - websockets.server - INFO - server closed
+2025-11-18 15:22:32,327 - __main__ - INFO - 服务器已停止
+2025-11-18 15:22:34,283 - websockets.server - INFO - server listening on 0.0.0.0:8000
+2025-11-18 15:22:34,284 - __main__ - INFO - WebSocket服务器已启动，监听端口 8000
+2025-11-18 15:22:34,284 - __main__ - INFO - HTTP健康检查服务器已启动，监听端口 8001
+2025-11-18 15:22:34,284 - __main__ - INFO - 音频文件保存目录: F:\CODE\test_front_backend\backend\audio_files
+2025-11-18 15:22:34,284 - __main__ - INFO - 服务器正在运行...
+2025-11-18 15:22:44,098 - websockets.server - INFO - connection open
+2025-11-18 15:22:44,098 - __main__ - INFO - 客户端连接请求: 1763450563785_8rfp14ys8, 路径: /ws/audio/1763450563785_8rfp14ys8
+2025-11-18 15:22:44,098 - __main__ - INFO - 客户端 1763450563785_8rfp14ys8 已连接，音频文件将保存至: audio_files\audio_20251118_152244_259ef655.raw
+2025-11-18 15:22:55,119 - __main__ - INFO - 客户端 1763450563785_8rfp14ys8 断开连接
+2025-11-18 15:22:55,123 - __main__ - INFO - 音频文件已保存: audio_files\audio_20251118_152244_259ef655.raw, 大小: 253952 字节 (248.00 KB)
+2025-11-18 15:22:55,142 - __main__ - INFO - 音频文件已转换为 WAV 格式: audio_files\audio_20251118_152244_259ef655.wav (大小: 253996 字节)
+2025-11-18 15:22:55,144 - __main__ - INFO - 音频文件已转换为WAV格式: audio_files\audio_20251118_152244_259ef655.wav
+2025-11-18 15:22:55,145 - __main__ - INFO - 客户端 1763450563785_8rfp14ys8 会话结束
+2025-11-18 15:22:55,146 - websockets.server - INFO - connection closed
+2025-11-18 15:36:52,669 - websockets.server - INFO - server closing
+2025-11-18 15:36:52,670 - websockets.server - INFO - server closed
+2025-11-18 15:36:52,670 - __main__ - INFO - 服务器已停止
+2025-11-18 15:36:54,147 - websockets.server - INFO - server listening on 0.0.0.0:8000
+2025-11-18 15:36:54,148 - __main__ - INFO - WebSocket服务器已启动，监听端口 8000
+2025-11-18 15:36:54,148 - __main__ - INFO - HTTP健康检查服务器已启动，监听端口 8001
+2025-11-18 15:36:54,148 - __main__ - INFO - 音频文件保存目录: F:\CODE\test_front_backend\backend\audio_files
+2025-11-18 15:36:54,148 - __main__ - INFO - 服务器正在运行...
+2025-11-18 15:36:59,256 - websockets.server - INFO - connection open
+2025-11-18 15:36:59,256 - __main__ - INFO - 客户端连接请求: 1763451418943_4ml1bv8uz, 路径: /ws/audio/1763451418943_4ml1bv8uz
+2025-11-18 15:36:59,257 - __main__ - INFO - 客户端 1763451418943_4ml1bv8uz 已连接，音频文件将保存至: audio_files\audio_20251118_153659_408f5a3d.raw
+2025-11-18 15:37:08,124 - __main__ - INFO - 客户端 1763451418943_4ml1bv8uz 断开连接
+2025-11-18 15:37:08,126 - __main__ - INFO - 音频文件已保存: audio_files\audio_20251118_153659_408f5a3d.raw, 大小: 251904 字节 (246.00 KB)
+2025-11-18 15:37:08,126 - websockets.server - ERROR - connection handler failed
+Traceback (most recent call last):
+  File "C:\Users\fqcd\AppData\Roaming\Python\Python313\site-packages\websockets\legacy\server.py", line 236, in handler
+    await self.ws_handler(self)
+  File "C:\Users\fqcd\AppData\Roaming\Python\Python313\site-packages\websockets\legacy\server.py", line 1175, in _ws_handler
+    return await cast(
+           ^^^^^^^^^^^
+    ...<2 lines>...
+    )(websocket, websocket.path)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\CODE\test_front_backend\backend\websocket_server.py", line 222, in handle_connection
+    wav_file_path = manager.convert_audio_to_wav(file_path)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ConnectionManager' object has no attribute 'convert_audio_to_wav'. Did you mean: 'save_audio_to_wav'?
+2025-11-18 15:37:08,129 - websockets.server - INFO - connection closed
+2025-11-18 15:37:41,299 - websockets.server - INFO - server closing
+2025-11-18 15:37:41,299 - websockets.server - INFO - server closed
+2025-11-18 15:37:41,300 - __main__ - INFO - 服务器已停止
+2025-11-18 15:37:42,805 - websockets.server - INFO - server listening on 0.0.0.0:8000
+2025-11-18 15:37:42,805 - __main__ - INFO - WebSocket服务器已启动，监听端口 8000
+2025-11-18 15:37:42,806 - __main__ - INFO - HTTP健康检查服务器已启动，监听端口 8001
+2025-11-18 15:37:42,806 - __main__ - INFO - 音频文件保存目录: F:\CODE\test_front_backend\backend\audio_files
+2025-11-18 15:37:42,806 - __main__ - INFO - 服务器正在运行...
+2025-11-18 15:37:47,376 - websockets.server - INFO - connection open
+2025-11-18 15:37:47,377 - __main__ - INFO - 客户端连接请求: 1763451467061_j0zdxyyhj, 路径: /ws/audio/1763451467061_j0zdxyyhj
+2025-11-18 15:37:47,379 - __main__ - INFO - 客户端 1763451467061_j0zdxyyhj 已连接，音频文件将保存至: audio_files\audio_20251118_153747_f4a1cc9c.raw
+2025-11-18 15:37:58,283 - __main__ - INFO - 客户端 1763451467061_j0zdxyyhj 断开连接
+2025-11-18 15:37:58,287 - __main__ - INFO - 音频文件已保存: audio_files\audio_20251118_153747_f4a1cc9c.raw, 大小: 305152 字节 (298.00 KB)
+2025-11-18 15:37:58,288 - __main__ - INFO - 音频文件已转换为WAV格式: None
+2025-11-18 15:37:58,288 - __main__ - INFO - 客户端 1763451467061_j0zdxyyhj 会话结束
+2025-11-18 15:37:58,289 - websockets.server - INFO - connection closed
+2025-11-18 15:39:23,879 - websockets.server - INFO - server closing
+2025-11-18 15:39:23,879 - websockets.server - INFO - server closed
+2025-11-18 15:39:23,880 - __main__ - INFO - 服务器已停止
+2025-11-18 15:39:25,305 - websockets.server - INFO - server listening on 0.0.0.0:8000
+2025-11-18 15:39:25,305 - __main__ - INFO - WebSocket服务器已启动，监听端口 8000
+2025-11-18 15:39:25,306 - __main__ - INFO - HTTP健康检查服务器已启动，监听端口 8001
+2025-11-18 15:39:25,306 - __main__ - INFO - 音频文件保存目录: F:\CODE\test_front_backend\backend\audio_files
+2025-11-18 15:39:25,306 - __main__ - INFO - 服务器正在运行...
+2025-11-18 15:39:33,947 - websockets.server - INFO - connection open
+2025-11-18 15:39:33,948 - __main__ - INFO - 客户端连接请求: 1763451573633_6c1c5u6oj, 路径: /ws/audio/1763451573633_6c1c5u6oj
+2025-11-18 15:39:33,948 - __main__ - INFO - 客户端 1763451573633_6c1c5u6oj 已连接，音频文件将保存至: audio_files\audio_20251118_153933_ee74a37e.raw
+2025-11-18 15:39:40,968 - __main__ - INFO - 客户端 1763451573633_6c1c5u6oj 断开连接
+2025-11-18 15:39:40,969 - __main__ - INFO - 音频文件已保存: audio_files\audio_20251118_153933_ee74a37e.raw, 大小: 182272 字节 (178.00 KB)
+2025-11-18 15:39:40,970 - __main__ - INFO - 音频文件已转换为WAV格式: None
+2025-11-18 15:39:40,970 - __main__ - INFO - 客户端 1763451573633_6c1c5u6oj 会话结束
+2025-11-18 15:39:40,971 - websockets.server - INFO - connection closed
+2025-11-18 15:41:07,045 - websockets.server - INFO - server closing
+2025-11-18 15:41:07,045 - websockets.server - INFO - server closed
+2025-11-18 15:41:07,046 - __main__ - INFO - 服务器已停止
+2025-11-18 15:41:08,879 - websockets.server - INFO - server listening on 0.0.0.0:8000
+2025-11-18 15:41:08,880 - __main__ - INFO - WebSocket服务器已启动，监听端口 8000
+2025-11-18 15:41:08,880 - __main__ - INFO - HTTP健康检查服务器已启动，监听端口 8001
+2025-11-18 15:41:08,880 - __main__ - INFO - 音频文件保存目录: F:\CODE\test_front_backend\backend\audio_files
+2025-11-18 15:41:08,880 - __main__ - INFO - 服务器正在运行...
+2025-11-18 15:41:12,888 - websockets.server - INFO - connection open
+2025-11-18 15:41:12,889 - __main__ - INFO - 客户端连接请求: 1763451672584_ev9k6eqyh, 路径: /ws/audio/1763451672584_ev9k6eqyh
+2025-11-18 15:41:12,890 - __main__ - INFO - 客户端 1763451672584_ev9k6eqyh 已连接，音频文件将保存至: audio_files\audio_20251118_154112_c36339e6.raw
+2025-11-18 15:41:16,033 - __main__ - INFO - 客户端 1763451672584_ev9k6eqyh 断开连接
+2025-11-18 15:41:16,035 - __main__ - INFO - 音频文件已保存: audio_files\audio_20251118_154112_c36339e6.raw, 大小: 57344 字节 (56.00 KB)
+2025-11-18 15:41:16,035 - __main__ - INFO - 音频文件已转换为WAV格式: None
+2025-11-18 15:41:16,036 - __main__ - INFO - 客户端 1763451672584_ev9k6eqyh 会话结束
+2025-11-18 15:41:16,037 - websockets.server - INFO - connection closed
+2025-11-18 15:42:31,102 - websockets.server - INFO - server closing
+2025-11-18 15:42:31,102 - websockets.server - INFO - server closed
+2025-11-18 15:42:31,103 - __main__ - INFO - 服务器已停止
+2025-11-18 15:42:32,704 - websockets.server - INFO - server listening on 0.0.0.0:8000
+2025-11-18 15:42:32,705 - __main__ - INFO - WebSocket服务器已启动，监听端口 8000
+2025-11-18 15:42:32,705 - __main__ - INFO - HTTP健康检查服务器已启动，监听端口 8001
+2025-11-18 15:42:32,705 - __main__ - INFO - 音频文件保存目录: F:\CODE\test_front_backend\backend\audio_files
+2025-11-18 15:42:32,705 - __main__ - INFO - 服务器正在运行...
+2025-11-18 15:42:38,353 - websockets.server - INFO - connection open
+2025-11-18 15:42:38,354 - __main__ - INFO - 客户端连接请求: 1763451758041_phmzi8dy6, 路径: /ws/audio/1763451758041_phmzi8dy6
+2025-11-18 15:42:38,354 - __main__ - INFO - 客户端 1763451758041_phmzi8dy6 已连接，音频文件将保存至: audio_files\audio_20251118_154238_f6092a23.raw
+2025-11-18 15:42:40,195 - __main__ - INFO - 客户端 1763451758041_phmzi8dy6 断开连接
+2025-11-18 15:42:40,198 - __main__ - INFO - 音频文件已保存: audio_files\audio_20251118_154238_f6092a23.raw, 大小: 32768 字节 (32.00 KB)
+2025-11-18 15:42:40,198 - __main__ - INFO - 音频文件已转换为WAV格式: None
+2025-11-18 15:42:40,199 - __main__ - INFO - 客户端 1763451758041_phmzi8dy6 会话结束
+2025-11-18 15:42:40,199 - websockets.server - INFO - connection closed
+2025-11-18 15:43:22,421 - websockets.server - INFO - server closing
+2025-11-18 15:43:22,422 - websockets.server - INFO - server closed
+2025-11-18 15:43:22,422 - __main__ - INFO - 服务器已停止
+2025-11-18 15:44:10,930 - websockets.server - INFO - server listening on 0.0.0.0:8000
+2025-11-18 15:44:10,931 - __main__ - INFO - WebSocket服务器已启动，监听端口 8000
+2025-11-18 15:44:10,931 - __main__ - INFO - HTTP健康检查服务器已启动，监听端口 8001
+2025-11-18 15:44:10,931 - __main__ - INFO - 音频文件保存目录: F:\CODE\test_front_backend\backend\audio_files
+2025-11-18 15:44:10,932 - __main__ - INFO - 服务器正在运行...
+2025-11-18 15:44:16,089 - websockets.server - INFO - connection open
+2025-11-18 15:44:16,090 - __main__ - INFO - 客户端连接请求: 1763451855775_diz8sb0wv, 路径: /ws/audio/1763451855775_diz8sb0wv
+2025-11-18 15:44:16,090 - __main__ - INFO - 客户端 1763451855775_diz8sb0wv 已连接，音频文件将保存至: audio_files\audio_20251118_154416_c9dca99e.raw
+2025-11-18 15:44:19,925 - __main__ - INFO - 客户端 1763451855775_diz8sb0wv 断开连接
+2025-11-18 15:44:19,927 - __main__ - ERROR - 保存音频文件失败: print() got an unexpected keyword argument 'flash'. Did you mean 'flush'?
+2025-11-18 15:44:19,928 - __main__ - INFO - 音频文件已转换为WAV格式: (None, 0)
+2025-11-18 15:44:19,928 - __main__ - INFO - 客户端 1763451855775_diz8sb0wv 会话结束
+2025-11-18 15:44:19,928 - websockets.server - INFO - connection closed
+2025-11-18 15:45:05,006 - websockets.server - INFO - server closing
+2025-11-18 15:45:05,006 - websockets.server - INFO - server closed
+2025-11-18 15:45:05,007 - __main__ - INFO - 服务器已停止
+2025-11-18 15:45:06,310 - websockets.server - INFO - server listening on 0.0.0.0:8000
+2025-11-18 15:45:06,310 - __main__ - INFO - WebSocket服务器已启动，监听端口 8000
+2025-11-18 15:45:06,311 - __main__ - INFO - HTTP健康检查服务器已启动，监听端口 8001
+2025-11-18 15:45:06,311 - __main__ - INFO - 音频文件保存目录: F:\CODE\test_front_backend\backend\audio_files
+2025-11-18 15:45:06,311 - __main__ - INFO - 服务器正在运行...
+2025-11-18 15:45:13,825 - websockets.server - INFO - connection open
+2025-11-18 15:45:13,826 - __main__ - INFO - 客户端连接请求: 1763451913519_tcemq7dss, 路径: /ws/audio/1763451913519_tcemq7dss
+2025-11-18 15:45:13,826 - __main__ - INFO - 客户端 1763451913519_tcemq7dss 已连接，音频文件将保存至: audio_files\audio_20251118_154513_0ed6eb3e.raw
+2025-11-18 15:45:18,175 - __main__ - INFO - 客户端 1763451913519_tcemq7dss 断开连接
+2025-11-18 15:45:18,180 - __main__ - INFO - 音频文件已转换为 WAV 格式: audio_files\audio_20251118_154513_0ed6eb3e.wav (大小: 106540 字节)
+2025-11-18 15:45:18,181 - __main__ - INFO - 音频文件已转换为WAV格式: ('audio_files\\audio_20251118_154513_0ed6eb3e.wav', 106540)
+2025-11-18 15:45:18,181 - __main__ - INFO - 客户端 1763451913519_tcemq7dss 会话结束
+2025-11-18 15:45:18,181 - websockets.server - INFO - connection closed
+2025-11-18 15:49:21,728 - websockets.server - INFO - connection open
+2025-11-18 15:49:21,728 - __main__ - INFO - 客户端连接请求: 1763452161410_jnin1vktt, 路径: /ws/audio/1763452161410_jnin1vktt
+2025-11-18 15:49:21,729 - __main__ - INFO - 客户端 1763452161410_jnin1vktt 已连接，音频文件将保存至: audio_files\audio_20251118_154921_5adcd91b.raw
+2025-11-18 15:49:41,354 - __main__ - INFO - 客户端 1763452161410_jnin1vktt 断开连接
+2025-11-18 15:49:41,359 - __main__ - INFO - 音频文件已转换为 WAV 格式: audio_files\audio_20251118_154921_5adcd91b.wav (大小: 581676 字节)
+2025-11-18 15:49:41,362 - __main__ - INFO - 音频文件已转换为WAV格式: ('audio_files\\audio_20251118_154921_5adcd91b.wav', 581676)
+2025-11-18 15:49:41,363 - __main__ - INFO - 客户端 1763452161410_jnin1vktt 会话结束
+2025-11-18 15:49:41,363 - websockets.server - INFO - connection closed
+2025-11-18 15:49:57,102 - websockets.server - INFO - connection open
+2025-11-18 15:49:57,102 - __main__ - INFO - 客户端连接请求: 1763452196795_ic6ul6kw4, 路径: /ws/audio/1763452196795_ic6ul6kw4
+2025-11-18 15:49:57,102 - __main__ - INFO - 客户端 1763452196795_ic6ul6kw4 已连接，音频文件将保存至: audio_files\audio_20251118_154957_76c0624f.raw
+2025-11-18 15:50:04,918 - __main__ - INFO - 客户端 1763452196795_ic6ul6kw4 断开连接
+2025-11-18 15:50:04,924 - __main__ - INFO - 音频文件已转换为 WAV 格式: audio_files\audio_20251118_154957_76c0624f.wav (大小: 208940 字节)
+2025-11-18 15:50:04,924 - __main__ - INFO - 音频文件已转换为WAV格式: ('audio_files\\audio_20251118_154957_76c0624f.wav', 208940)
+2025-11-18 15:50:04,925 - __main__ - INFO - 客户端 1763452196795_ic6ul6kw4 会话结束
+2025-11-18 15:50:04,926 - websockets.server - INFO - connection closed
+2025-11-18 15:50:08,970 - websockets.server - INFO - server closing
+2025-11-18 15:50:08,971 - websockets.server - INFO - server closed
+2025-11-18 15:50:08,971 - __main__ - INFO - 服务器已停止
